@@ -1,0 +1,4 @@
+<!-- 微信小程序首页：webview 嵌入 H5 订房系统 -->
+<view class="container">
+  <web-view src="{{h5Url}}" bindmessage="onMessage"></web-view>
+</view>
