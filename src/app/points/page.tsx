@@ -29,6 +29,9 @@ export default function PointsPage() {
   useEffect(() => {
     const saved = localStorage.getItem('booking_phone');
     if (saved) setPhone(saved);
+    // 商品列表始终加载
+    fetch('/api/points/products')
+      .then(r => r.json()).then(d => { setProducts(d.products || []); setLoading(false); });
   }, []);
 
   useEffect(() => {
@@ -100,7 +103,7 @@ export default function PointsPage() {
                 className="flex-1 px-3 py-2 border rounded-lg text-sm"
               />
               <button
-                onClick={() => localStorage.setItem('booking_phone', phone)}
+                onClick={() => { localStorage.setItem('booking_phone', phone); setPhone(''); setTimeout(() => setPhone(phone), 50); }}
                 className="px-4 py-2 bg-purple-600 text-white rounded-lg text-sm font-semibold"
               >
                 确认
